@@ -6,7 +6,7 @@ from requests.auth import HTTPDigestAuth
 from getpass import getpass
 from pathlib import Path
 from datetime import datetime
-from parking import crop_spaces
+from app.parking import crop_spaces
 
 URL = (
     "http://192.168.0.242/ISAPI/Streaming/channels/201/picture"

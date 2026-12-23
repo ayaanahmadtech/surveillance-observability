@@ -1,6 +1,8 @@
 **
 
 !Dockerfile
-!exporter.py
-!parking.py
-!preprocessing.py
+!app/
+!app/__init__.py
+!app/exporter.py
+!app/parking.py
+!app/preprocessing.py
