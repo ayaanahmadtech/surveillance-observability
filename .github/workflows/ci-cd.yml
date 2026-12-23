@@ -65,6 +65,9 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
 
           docker build \
+            --platform linux/amd64 \
+            --provenance=false \
+            --sbom=false \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             -t "$IMAGE:main" \
             -t "$IMAGE:sha-${GITHUB_SHA}" \
