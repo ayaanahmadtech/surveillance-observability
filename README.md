@@ -60,6 +60,17 @@ A local deployment script periodically checks for new images, deploys updates an
 
 Model weights are managed independently from application images, allowing the model to be retrained without rebuilding the entire application.
 
+## Automated Alerting
+
+Grafana Alerting integrates with Slack webhooks to deliver real time notifications when issues are detected!
+
+- **Possible unfamiliar vehicle:** Triggers after 10 minutes of
+  continuous unrecognised classification.
+- **CCTV unavailable:** Triggers after 2 minutes of camera API failure.
+- **Recovery notifications:** Sent when an alert condition clears.
+
+Unrecognised classifications currently require manual verification, and attach a link to the dashboard.
+
 ## Common Commands
 
 ### Collect and label training data:
