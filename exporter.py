@@ -206,7 +206,7 @@ if __name__ == "__main__":
 
     start_http_server(8000, addr="0.0.0.0")
 
-    print("Surveillance Observability started")
+    print("Surveillance Observability started!")
     print("Metrics available at http://localhost:8000/metrics")
 
     if "empty" not in classes:
