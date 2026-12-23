@@ -8,7 +8,7 @@ from torch import nn
 from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, models, transforms
 
-from preprocessing import transform
+from app.preprocessing import transform
 
 
 EPOCHS = 15

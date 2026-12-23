@@ -8,7 +8,8 @@ from getpass import getpass
 from torch import nn
 from torchvision import models, transforms
 from requests.auth import HTTPDigestAuth
-from preprocessing import transform
+from app.parking import crop_spaces
+from app.preprocessing import transform
 
 checkpoint = torch.load(
     "parking_model.pth",

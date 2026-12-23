@@ -16,8 +16,8 @@ RUN python -m pip install --no-cache-dir \
     requests \
     prometheus-client
 
-COPY exporter.py parking.py preprocessing.py ./
+COPY app/ ./app/
 
 EXPOSE 8000
 
-CMD ["python", "exporter.py"]
+CMD ["python", "-m", "app.exporter"]

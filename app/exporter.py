@@ -13,8 +13,8 @@ from torchvision import models
 from requests.auth import HTTPDigestAuth
 from prometheus_client import start_http_server, Gauge, Counter
 
-from parking import crop_spaces
-from preprocessing import transform
+from app.parking import crop_spaces
+from app.preprocessing import transform
 
 
 

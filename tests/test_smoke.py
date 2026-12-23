@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image
 from torchvision import models
 
-from parking import crop_spaces
-from preprocessing import transform
+from app.parking import crop_spaces
+from app.preprocessing import transform
 
 
 class TestSurveillance(unittest.TestCase):
