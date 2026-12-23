@@ -1,0 +1,74 @@
+name: CI-CD
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+
+  test:
+
+    name: Build and test
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t surveillance-exporter:ci .
+
+      - name: Run automated tests
+        run: |
+          docker run --rm \
+            -e PYTHONPATH=/app \
+            -v "$PWD/tests:/tests:ro" \
+            --entrypoint python \
+            surveillance-exporter:ci \
+            -m unittest discover -s /tests
+
+  publish:
+
+    name: Publish production image
+    needs: test
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "${{ github.actor }}" \
+            --password-stdin
+
+      - name: Build and publish
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            -t "$IMAGE:main" \
+            -t "$IMAGE:sha-${GITHUB_SHA}" \
+            .
+
+          docker push "$IMAGE:sha-${GITHUB_SHA}"
+          docker push "$IMAGE:main"

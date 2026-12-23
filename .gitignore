@@ -1,0 +1,52 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# secrets and credentials
+.env
+.env.*
+!.env.example
+secrets/
+credentials.json
+
+# private cctv images and training data!
+dataset/
+snapshots/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+
+# AI model weights + training outputs
+*.pt
+*.pth
+*.onnx
+runs/
+models/
+mlruns/
+dataset_v1/
+parking_zones.json
+
+# local monitoring data
+prometheus_data/
+grafana_data/
+
+# Logs
+*.log
+logs/
+
+# testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE 
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
